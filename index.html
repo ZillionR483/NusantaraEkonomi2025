@@ -1,0 +1,3218 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Dashboard Analisis Pertumbuhan Ekonomi Indonesia 2025 | PT NEI &amp; STTM AR Fachruddin</title>
+  <style>
+/* Reset & Variabel Tema Terang / Gelap */
+:root {
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --card-subtle: #f8fafc;
+  --topbar-bg: rgba(255, 255, 255, 0.96);
+  --heading: #0f172a;
+  --navy: #0c2d4d;
+  --blue: #0284c7;
+  --blue-soft: #e0f2fe;
+  --gold: #d97706;
+  --gold-soft: #fef3c7;
+  --teal: #0d9488;
+  --teal-soft: #ccfbf1;
+  --red: #dc2626;
+  --red-soft: #fee2e2;
+  --text: #1e293b;
+  --muted: #475569;
+  --line: #cbd5e1;
+  --row-border: #e2e8f0;
+  --th-bg: #f1f5f9;
+  --total-bg: #e2e8f0;
+  --exec-bg: #f0f9ff;
+  --exec-border: #bae6fd;
+  --phase-neg-bg: #fef2f2;
+  --phase-pos-bg: #f0fdfa;
+  --input-bg: #ffffff;
+  --shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+  --radius: 14px;
+}
+
+html.dark,
+body.dark-mode {
+  --bg: #090e1a;
+  --card: #111827;
+  --card-subtle: #182235;
+  --topbar-bg: rgba(15, 23, 42, 0.96);
+  --heading: #f8fafc;
+  --navy: #1e3a8a;
+  --blue: #38bdf8;
+  --blue-soft: rgba(56, 189, 248, 0.16);
+  --gold: #fbbf24;
+  --gold-soft: rgba(251, 191, 36, 0.16);
+  --teal: #2dd4bf;
+  --teal-soft: rgba(45, 212, 191, 0.16);
+  --red: #f87171;
+  --red-soft: rgba(248, 113, 113, 0.16);
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --line: #28354d;
+  --row-border: #233047;
+  --th-bg: #1e293b;
+  --total-bg: #26354f;
+  --exec-bg: rgba(56, 189, 248, 0.1);
+  --exec-border: rgba(56, 189, 248, 0.3);
+  --phase-neg-bg: rgba(248, 113, 113, 0.12);
+  --phase-pos-bg: rgba(45, 212, 191, 0.12);
+  --input-bg: #0f172a;
+  --shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.container {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Topbar / Navbar Rapi & Proporsional */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--topbar-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 10px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--text);
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.campus-logo {
+  height: 30px;
+  width: auto;
+  max-width: 82px;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #091326;
+  padding: 1px 3px;
+  flex-shrink: 0;
+}
+
+.brand-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--line);
+  flex-shrink: 0;
+}
+
+.brand-nei {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.nei-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #0c2d4d;
+  color: #fbbf24;
+  font-weight: 800;
+  font-size: 0.76rem;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  min-width: 0;
+}
+
+.brand-text strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--heading);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-text small {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topnav a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 5px 2px;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.topnav a:hover,
+.topnav a.active {
+  color: var(--heading);
+  border-bottom-color: var(--gold);
+}
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card-subtle);
+  color: var(--heading);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  height: 34px;
+  flex-shrink: 0;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.theme-btn:hover {
+  border-color: var(--blue);
+}
+
+.menu-btn {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  width: 34px;
+  height: 34px;
+  background: var(--card-subtle);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.menu-btn span {
+  width: 16px;
+  height: 2px;
+  background: var(--heading);
+}
+
+/* Main Dashboard */
+.main-content {
+  padding: 20px 0 40px;
+  display: grid;
+  gap: 20px;
+}
+
+.dashboard-banner,
+.card-section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+
+.banner-top {
+  margin-bottom: 16px;
+}
+
+.tag-pill {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  background: #0c2d4d;
+  color: #fbbf24;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 9px;
+}
+
+.banner-top h1 {
+  font-size: clamp(1.32rem, 2.5vw, 1.95rem);
+  color: var(--heading);
+  font-weight: 800;
+  line-height: 1.24;
+  margin-bottom: 6px;
+}
+
+.banner-subtitle {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.executive-strip {
+  background: var(--exec-bg);
+  border: 1px solid var(--exec-border);
+  border-radius: 10px;
+  padding: 12px 15px;
+  font-size: 0.87rem;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+/* KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.kpi-box {
+  background: var(--card-subtle);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--blue);
+  border-radius: 11px;
+  padding: 14px 15px;
+}
+
+.kpi-box.teal { border-top-color: var(--teal); }
+.kpi-box.gold { border-top-color: var(--gold); }
+
+.kpi-label {
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.kpi-num {
+  font-size: clamp(1.28rem, 2.2vw, 1.56rem);
+  font-weight: 800;
+  color: var(--heading);
+  margin-bottom: 3px;
+}
+
+.kpi-sub {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* Section Headers & Controls */
+.section-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--blue);
+  background: var(--blue-soft);
+  padding: 3px 9px;
+  border-radius: 6px;
+  margin-bottom: 5px;
+}
+
+.section-head-row h2 {
+  font-size: clamp(1.14rem, 2vw, 1.35rem);
+  color: var(--heading);
+  font-weight: 800;
+}
+
+.section-head-row p {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.input-control,
+.form-control {
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  background: var(--input-bg);
+  color: var(--text);
+  min-height: 38px;
+}
+
+.form-control {
+  width: 100%;
+}
+
+.input-control:focus,
+.form-control:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 1px;
+}
+
+.dashboard-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sub-panel {
+  background: var(--card-subtle);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 15px;
+  min-width: 0;
+}
+
+.sub-panel h3 {
+  font-size: 0.95rem;
+  color: var(--heading);
+  margin-bottom: 10px;
+}
+
+/* SVG Chart Containers */
+.svg-chart-box {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.svg-chart-box svg {
+  width: 100%;
+  min-width: 440px;
+  height: auto;
+  display: block;
+}
+
+.trend-box svg {
+  min-width: 580px;
+}
+
+.chart-legend-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.dot-teal { background: var(--teal); }
+.dot-blue { background: var(--blue); }
+.dot-red { background: var(--red); }
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.scroll-table {
+  max-height: 440px;
+  overflow-y: auto;
+}
+
+.data-table {
+  width: 100%;
+  min-width: 460px;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--row-border);
+  text-align: left;
+  color: var(--text);
+}
+
+.data-table th {
+  position: sticky;
+  top: 0;
+  background: var(--th-bg);
+  color: var(--heading);
+  font-weight: 700;
+  z-index: 2;
+}
+
+.data-table tr.total-row {
+  background: var(--total-bg);
+  font-weight: 800;
+}
+
+.num {
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-high { background: var(--teal-soft); color: var(--teal); }
+.badge-mod { background: var(--blue-soft); color: var(--blue); }
+.badge-neg { background: var(--red-soft); color: var(--red); }
+
+.footnote {
+  margin-top: 8px;
+  font-size: 0.76rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.mt-16 { margin-top: 14px; }
+
+/* Tren Phases */
+.phase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.phase-card {
+  background: var(--card-subtle);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: 9px;
+  padding: 12px 14px;
+  font-size: 0.82rem;
+}
+
+.phase-card.phase-neg {
+  border-left-color: var(--red);
+  background: var(--phase-neg-bg);
+}
+
+.phase-card.phase-pos {
+  border-left-color: var(--teal);
+  background: var(--phase-pos-bg);
+}
+
+.phase-card h4 {
+  color: var(--heading);
+  margin-bottom: 3px;
+  font-size: 0.88rem;
+}
+
+/* Wilayah Cards */
+.region-list {
+  display: grid;
+  gap: 9px;
+  align-content: start;
+}
+
+.region-item {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 13px;
+}
+
+.region-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.83rem;
+  margin-bottom: 5px;
+}
+
+.region-head strong {
+  color: var(--heading);
+}
+
+.region-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.77rem;
+}
+
+.bar-bg {
+  height: 6px;
+  background: var(--row-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--blue);
+}
+
+.mini-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--gold-soft);
+  color: var(--gold);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+/* Form Masukan & Laporan */
+.feedback-form {
+  display: grid;
+  gap: 11px;
+}
+
+.form-row-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.form-group {
+  display: grid;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+textarea.form-control {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.btn-primary {
+  background: #0c2d4d;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  padding: 9px 16px;
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 38px;
+  transition: opacity 0.15s;
+}
+
+html.dark .btn-primary,
+body.dark-mode .btn-primary {
+  background: #0284c7;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 8px 13px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 38px;
+}
+
+.btn-secondary:hover {
+  border-color: var(--blue);
+}
+
+.feedback-status {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--teal);
+}
+
+.feedback-head-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.feedback-list {
+  display: grid;
+  gap: 9px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.feedback-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 11px 13px;
+  display: grid;
+  gap: 5px;
+}
+
+.feedback-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.feedback-sender {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.feedback-meta {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.feedback-msg {
+  font-size: 0.82rem;
+  color: var(--text);
+  white-space: pre-line;
+}
+
+.cat-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.69rem;
+  font-weight: 700;
+}
+
+.cat-masukan { background: var(--teal-soft); color: var(--teal); }
+.cat-laporan { background: var(--red-soft); color: var(--red); }
+.cat-pertanyaan { background: var(--gold-soft); color: var(--gold); }
+
+.empty-feedback {
+  text-align: center;
+  padding: 24px 12px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 9px;
+}
+
+/* Tooltip SVG */
+.chart-tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 0.78rem;
+  padding: 8px 11px;
+  border-radius: 7px;
+  border: 1px solid #334155;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  transition: opacity 0.12s;
+  z-index: 250;
+  max-width: 280px;
+}
+
+.chart-interactive {
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.chart-interactive:hover {
+  opacity: 0.82;
+}
+
+/* Footer Ringkas & Padat */
+.footer {
+  background: #0c2d4d;
+  color: #e2e8f0;
+  padding: 18px 0;
+  font-size: 0.79rem;
+}
+
+html.dark .footer,
+body.dark-mode .footer {
+  background: #060a14;
+  border-top: 1px solid var(--line);
+}
+
+.footer-compact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 680px;
+}
+
+.footer-logo {
+  height: 30px;
+  width: auto;
+  border-radius: 5px;
+  background: #091326;
+  padding: 1px 3px;
+  flex-shrink: 0;
+}
+
+.footer-left strong {
+  color: #fbbf24;
+  font-size: 0.84rem;
+}
+
+.footer-left p {
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+.footer-right {
+  text-align: right;
+  font-size: 0.76rem;
+  color: #e2e8f0;
+  line-height: 1.45;
+}
+
+.footer a {
+  color: #fbbf24;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .topnav { gap: 10px; }
+  .topnav a { font-size: 0.78rem; }
+}
+
+@media (max-width: 860px) {
+  .dashboard-two-col,
+  .phase-grid {
+    grid-template-columns: 1fr;
+  }
+  .menu-btn { display: flex; }
+  .topnav {
+    display: none;
+    position: absolute;
+    top: 60px;
+    left: 0;
+    right: 0;
+    background: var(--card);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+  }
+  .topnav a {
+    padding: 9px 4px;
+    border-bottom: 1px solid var(--row-border);
+  }
+  .topnav.open { display: flex; }
+  .footer-right { text-align: left; }
+}
+
+@media (max-width: 560px) {
+  .container { padding: 0 12px; }
+  .topbar-inner { height: 54px; }
+  .campus-logo { height: 26px; max-width: 68px; }
+  .nei-badge { width: 26px; height: 26px; font-size: 0.7rem; }
+  .brand-text strong { font-size: 0.8rem; }
+  .brand-text small { font-size: 0.64rem; }
+  .brand-divider { display: none; }
+  .theme-btn { padding: 5px 9px; font-size: 0.73rem; height: 30px; }
+  .menu-btn { width: 30px; height: 30px; }
+  .topnav { top: 54px; }
+  .dashboard-banner,
+  .card-section { padding: 15px; }
+  .form-row-two { grid-template-columns: 1fr; }
+  .controls-bar { width: 100%; }
+  .controls-bar .input-control { width: 100%; }
+}
+
+/* === MENU LOBBY OVERLAY === */
+body.lobby-active {
+  overflow: hidden;
+}
+
+.lobby-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--bg);
+  overflow-y: auto;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease, visibility 0.35s ease, transform 0.35s ease;
+}
+
+.lobby-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.03);
+}
+
+.lobby-bg-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.lobby-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.28;
+}
+
+.orb-1 {
+  width: 420px;
+  height: 420px;
+  background: var(--blue);
+  top: -120px;
+  left: -100px;
+}
+
+.orb-2 {
+  width: 380px;
+  height: 380px;
+  background: var(--teal);
+  bottom: -120px;
+  right: -80px;
+}
+
+.lobby-grid-pattern {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.lobby-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 920px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 36px;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.14);
+  animation: lobbyFadeUp 0.55s ease;
+}
+
+@keyframes lobbyFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.lobby-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.lobby-logo {
+  height: 42px;
+  width: auto;
+  border-radius: 8px;
+}
+
+.lobby-divider {
+  width: 1px;
+  height: 34px;
+  background: var(--line);
+}
+
+.lobby-brand-text {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lobby-brand-text strong {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--heading);
+}
+
+.lobby-brand-text small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.lobby-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--blue);
+  background: var(--blue-soft);
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.lobby-hero-text h1 {
+  font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+  line-height: 1.2;
+  color: var(--heading);
+  margin-bottom: 12px;
+}
+
+.lobby-hero-text h1 span {
+  background: linear-gradient(90deg, var(--blue), var(--teal));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lobby-hero-text p {
+  font-size: 0.96rem;
+  color: var(--muted);
+  max-width: 720px;
+  margin-bottom: 24px;
+}
+
+.lobby-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.lobby-stat-item {
+  background: var(--card-subtle);
+  border: 1px solid var(--row-border);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.lobby-stat-item small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.lobby-stat-item strong {
+  font-size: 1.05rem;
+  color: var(--heading);
+}
+
+.lobby-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.lobby-menu-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 14px 16px;
+  background: var(--card-subtle);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  cursor: pointer;
+  color: var(--text);
+  font-family: inherit;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.lobby-menu-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue);
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.12);
+}
+
+.lmb-icon {
+  font-size: 1.35rem;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--blue-soft);
+  flex-shrink: 0;
+}
+
+.lmb-text strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--heading);
+}
+
+.lmb-text small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.lobby-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.lobby-btn-primary {
+  padding: 12px 26px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--blue), var(--teal));
+  color: #ffffff;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.28);
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.lobby-btn-primary:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+.lobby-btn-secondary {
+  padding: 12px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card-subtle);
+  color: var(--heading);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.18s ease;
+}
+
+.lobby-btn-secondary:hover {
+  border-color: var(--blue);
+}
+
+.lobby-footer {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--row-border);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+@media (max-width: 820px) {
+  .lobby-card {
+    padding: 24px 18px;
+  }
+  .lobby-stats,
+  .lobby-menu-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .lobby-stats,
+  .lobby-menu-grid {
+    grid-template-columns: 1fr;
+  }
+  .lobby-divider {
+    display: none;
+  }
+  .lobby-actions button {
+    width: 100%;
+  }
+}
+
+
+/* === UPGRADED MENU LOBBY: TEMA EKONOMI NASIONAL === */
+.lobby-overlay {
+  background: radial-gradient(circle at 15% 20%, rgba(2, 132, 199, 0.14), transparent 42%),
+              radial-gradient(circle at 85% 80%, rgba(13, 148, 136, 0.14), transparent 45%),
+              var(--bg);
+}
+
+.lobby-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--row-border);
+}
+
+.lobby-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--teal);
+  background: var(--teal-soft);
+  padding: 5px 11px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.6);
+  animation: pulseRing 2s infinite;
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0.6); }
+  70% { box-shadow: 0 0 0 7px rgba(13, 148, 136, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(13, 148, 136, 0); }
+}
+
+.lobby-national-banner {
+  background: linear-gradient(135deg, #0c2d4d 0%, #0f4c5c 60%, #115e59 100%);
+  color: #f8fafc;
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+.lobby-national-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.lobby-national-banner h1 {
+  color: #ffffff;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  margin: 8px 0 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.lobby-national-banner h1 span {
+  background: linear-gradient(90deg, #fbbf24, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.lobby-national-banner p {
+  color: #e2e8f0;
+  font-size: 0.92rem;
+  margin: 0;
+  max-width: 720px;
+  position: relative;
+  z-index: 1;
+}
+
+.lobby-flag-stripe {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fbbf24;
+  position: relative;
+  z-index: 1;
+}
+
+.id-flag {
+  display: inline-block;
+  width: 16px;
+  height: 11px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, #dc2626 50%, #ffffff 50%);
+  border: 1px solid rgba(255,255,255,0.4);
+}
+
+.lobby-ticker-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card-subtle);
+  border: 1px solid var(--row-border);
+  border-radius: 10px;
+  padding: 8px 14px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  font-size: 0.78rem;
+}
+
+.ticker-label {
+  font-weight: 800;
+  color: #d97706;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-right: 10px;
+  border-right: 1px solid var(--line);
+}
+
+.ticker-items {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.ticker-items::-webkit-scrollbar {
+  display: none;
+}
+
+.ticker-items span strong {
+  color: var(--heading);
+}
+.ticker-up { color: var(--teal); font-weight: 700; }
+
+.lobby-stats-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.lobby-stat-card {
+  background: var(--card-subtle);
+  border: 1px solid var(--row-border);
+  border-top: 3px solid var(--blue);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.lobby-stat-card.gold-top { border-top-color: var(--gold); }
+.lobby-stat-card.teal-top { border-top-color: var(--teal); }
+.lobby-stat-card.navy-top { border-top-color: #0c2d4d; }
+
+.lobby-stat-card small {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.lobby-stat-card strong {
+  display: block;
+  font-size: 1.08rem;
+  color: var(--heading);
+}
+
+.lobby-stat-card em {
+  display: block;
+  font-style: normal;
+  font-size: 0.7rem;
+  color: var(--teal);
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+@media (max-width: 820px) {
+  .lobby-stats-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
+  .lobby-stats-4 {
+    grid-template-columns: 1fr;
+  }
+  .lobby-national-banner {
+    padding: 16px;
+  }
+}
+
+
+/* === UPGRADED DASHBOARD SECTION (MODERN & MOBILE-FRIENDLY) === */
+.dashboard-banner {
+  padding: 0 !important;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.dash-hero {
+  background: linear-gradient(135deg, #0c2d4d 0%, #0f4c5c 58%, #115e59 100%);
+  color: #f8fafc;
+  padding: 24px 22px 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.dash-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 26px 26px;
+  pointer-events: none;
+}
+
+.dash-hero-inner {
+  position: relative;
+  z-index: 1;
+}
+
+.dash-hero .tag-pill {
+  background: rgba(251, 191, 36, 0.16);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  font-size: 0.66rem;
+  letter-spacing: 0.05em;
+  padding: 5px 11px;
+  margin-bottom: 12px;
+  display: inline-block;
+  line-height: 1.3;
+}
+
+.dash-hero h1 {
+  color: #ffffff !important;
+  font-size: clamp(1.38rem, 2.8vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.22;
+  margin-bottom: 10px;
+}
+
+.dash-hero h1 span {
+  background: linear-gradient(90deg, #fbbf24, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dash-hero .banner-subtitle {
+  color: #cbd5e1 !important;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  max-width: 720px;
+  margin: 0;
+}
+
+.dash-body {
+  padding: 18px 20px 22px;
+  display: grid;
+  gap: 16px;
+}
+
+/* Ringkasan Eksekutif Modern */
+.exec-card {
+  background: var(--exec-bg);
+  border: 1px solid var(--exec-border);
+  border-left: 4px solid var(--gold);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.exec-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--heading);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.exec-card p {
+  font-size: 0.84rem;
+  color: var(--text);
+  line-height: 1.55;
+  margin: 0 0 12px;
+}
+
+.exec-highlights {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.exec-chip {
+  background: var(--card);
+  border: 1px solid var(--row-border);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.exec-chip small {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.exec-chip strong {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--heading);
+}
+
+/* KPI Grid Upgraded */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.kpi-box {
+  background: var(--card-subtle);
+  border: 1px solid var(--row-border);
+  border-top: 3px solid var(--blue);
+  border-radius: 12px;
+  padding: 13px 14px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.kpi-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.08);
+}
+
+.kpi-box.teal { border-top-color: var(--teal); }
+.kpi-box.gold { border-top-color: var(--gold); }
+
+.kpi-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.kpi-icon {
+  font-size: 1.05rem;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--blue-soft);
+  flex-shrink: 0;
+}
+
+.kpi-box.teal .kpi-icon { background: var(--teal-soft); }
+.kpi-box.gold .kpi-icon { background: var(--gold-soft); }
+
+.kpi-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--muted);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.kpi-num {
+  font-size: clamp(1.18rem, 2vw, 1.42rem);
+  font-weight: 800;
+  color: var(--heading);
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.kpi-sub {
+  font-size: 0.7rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+@media (max-width: 1080px) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .exec-highlights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .dash-hero {
+    padding: 18px 16px;
+  }
+  .dash-body {
+    padding: 14px 14px 18px;
+  }
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 9px;
+  }
+  .kpi-grid .kpi-box:first-child {
+    grid-column: 1 / -1;
+  }
+  .brand-text small {
+    display: none;
+  }
+  .brand-text strong {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .exec-highlights {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* === MODAL INFORMASI TENTANG KAMI === */
+.about-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(9, 14, 26, 0.65);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.about-modal-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.about-modal-card {
+  width: 100%;
+  max-width: 640px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  padding: 24px;
+  color: var(--text);
+}
+
+.about-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--row-border);
+  margin-bottom: 16px;
+}
+
+.about-modal-head h2 {
+  font-size: 1.2rem;
+  color: var(--heading);
+  margin-top: 4px;
+}
+
+.about-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card-subtle);
+  color: var(--heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.about-close-btn:hover {
+  border-color: var(--blue);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+
+.about-info-box {
+  background: var(--card-subtle);
+  border: 1px solid var(--row-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.about-info-box small {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.about-info-box strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--heading);
+}
+
+.about-note {
+  background: var(--exec-bg);
+  border: 1px solid var(--exec-border);
+  border-left: 4px solid var(--gold);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.82rem;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+
+.about-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-modal-card {
+    padding: 18px;
+  }
+}
+
+
+/* === UPGRADED LOBBY v5: MODERN GLASSMORPHISM & MOBILE 2-COLUMN GRID === */
+.lobby-overlay {
+  align-items: flex-start;
+  padding: 18px 14px 28px;
+  background:
+    radial-gradient(circle at 12% 15%, rgba(2, 132, 199, 0.22), transparent 38%),
+    radial-gradient(circle at 88% 20%, rgba(13, 148, 136, 0.20), transparent 36%),
+    radial-gradient(circle at 50% 90%, rgba(217, 119, 6, 0.14), transparent 42%),
+    var(--bg);
+}
+
+.lobby-card {
+  max-width: 960px;
+  margin: auto;
+  border-radius: 26px;
+  padding: 28px;
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.14);
+}
+
+html.dark .lobby-card,
+body.dark-mode .lobby-card {
+  background: rgba(17, 24, 39, 0.88);
+  border-color: rgba(56, 189, 248, 0.20);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+}
+
+.lobby-national-banner {
+  border-radius: 20px;
+  padding: 24px 24px 22px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.25), transparent 45%),
+    linear-gradient(135deg, #071b33 0%, #0c3554 55%, #0f5f59 100%);
+  box-shadow: 0 14px 32px rgba(7, 27, 51, 0.28);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+
+.lobby-ticker-wrap {
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  padding: 9px 14px;
+}
+
+.lobby-stats-4 {
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.lobby-stat-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 15px 15px 14px;
+  background: var(--card);
+  border: 1px solid var(--row-border);
+  border-top: none;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lobby-stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--blue), #38bdf8);
+}
+
+.lobby-stat-card.teal-top::before {
+  background: linear-gradient(90deg, #0d9488, #2dd4bf);
+}
+
+.lobby-stat-card.gold-top::before {
+  background: linear-gradient(90deg, #d97706, #fbbf24);
+}
+
+.lobby-stat-card.navy-top::before {
+  background: linear-gradient(90deg, #0c2d4d, #3b82f6);
+}
+
+.lobby-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.10);
+}
+
+.lobby-stat-card strong {
+  font-size: 1.2rem;
+  letter-spacing: -0.02em;
+  margin: 3px 0 4px;
+}
+
+.lobby-menu-grid {
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.lobby-menu-btn {
+  border-radius: 16px;
+  padding: 14px 15px;
+  background: var(--card);
+  border: 1px solid var(--row-border);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.lobby-menu-btn:hover {
+  transform: translateY(-3px);
+  border-color: var(--blue);
+  box-shadow: 0 12px 24px rgba(2, 132, 199, 0.14);
+}
+
+.lmb-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--blue-soft), var(--teal-soft));
+  font-size: 1.35rem;
+}
+
+.lobby-actions {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 10px;
+}
+
+.lobby-btn-primary,
+.lobby-btn-secondary {
+  border-radius: 14px;
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+@media (max-width: 720px) {
+  .lobby-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .lobby-btn-primary {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .lobby-card {
+    padding: 18px 14px;
+    border-radius: 22px;
+  }
+  .lobby-national-banner {
+    padding: 18px 16px;
+    border-radius: 16px;
+  }
+  .lobby-national-banner h1 {
+    font-size: 1.38rem;
+  }
+  .lobby-national-banner p {
+    font-size: 0.82rem;
+  }
+  /* Mobile compact 2-column grid instead of long vertical stack */
+  .lobby-stats-4 {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 9px;
+  }
+  .lobby-stat-card {
+    padding: 12px 11px;
+    border-radius: 14px;
+  }
+  .lobby-stat-card small {
+    font-size: 0.67rem;
+    line-height: 1.25;
+  }
+  .lobby-stat-card strong {
+    font-size: 1rem;
+  }
+  .lobby-stat-card em {
+    font-size: 0.65rem;
+  }
+  .lobby-menu-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 9px;
+  }
+  .lobby-menu-btn {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 14px;
+  }
+  .lmb-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1.15rem;
+  }
+  .lmb-text strong {
+    font-size: 0.82rem;
+    line-height: 1.2;
+  }
+  .lmb-text small {
+    font-size: 0.68rem;
+    line-height: 1.25;
+  }
+  .lobby-btn-primary,
+  .lobby-btn-secondary {
+    font-size: 0.85rem;
+    padding: 11px 12px;
+  }
+}
+
+</style>
+</head>
+<body class="lobby-active">
+  <!-- === MENU LOBBY / WELCOME OVERLAY === -->
+  <section class="lobby-overlay" id="lobbyScreen" aria-label="Menu Lobby Utama Ekonomi Nasional">
+    <div class="lobby-bg-decor">
+      <div class="lobby-orb orb-1"></div>
+      <div class="lobby-orb orb-2"></div>
+      <div class="lobby-grid-pattern"></div>
+    </div>
+
+    <div class="lobby-card">
+      <div class="lobby-top-bar">
+        <div class="lobby-brand" style="margin-bottom:0;">
+          <img src="data:image/png;base64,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" alt="Logo STTM AR Fachruddin" class="lobby-logo" />
+          <div class="lobby-divider"></div>
+          <div class="lobby-brand-text">
+            <span class="nei-badge">NEI</span>
+            <div>
+              <strong>Nusantara Economic Insight</strong>
+              <small>STTM AR Fachruddin • Informatika 2026</small>
+            </div>
+          </div>
+        </div>
+        <span class="lobby-live-badge"><i class="pulse-dot"></i> BRS BPS No. 18/02/Th. XXIX</span>
+      </div>
+
+      <div class="lobby-national-banner">
+        <div class="lobby-flag-stripe"><span class="id-flag"></span> PORTAL EKONOMI NASIONAL INDONESIA • 2025</div>
+        <h1>Dashboard Analisis<br /><span>Pertumbuhan Ekonomi Indonesia 2025</span></h1>
+        <p>
+          Pusat visualisasi interaktif kinerja makroekonomi nasional berbasis rilis resmi Badan Pusat Statistik
+          (5 Februari 2026), mencakup 17 lapangan usaha, struktur pengeluaran, tren historis 2015–2025,
+          serta kontribusi ekonomi antar-pulau.
+        </p>
+      </div>
+
+      <div class="lobby-ticker-wrap" aria-label="Sorotan Indikator Ekonomi Nasional">
+        <span class="ticker-label">INDIKATOR UTAMA</span>
+        <div class="ticker-items">
+          <span>PDB 2025: <strong>5,11%</strong> <em class="ticker-up">▲ +0,08 bps</em></span>
+          <span>TW IV YoY: <strong>5,39%</strong></span>
+          <span>TW IV QoQ: <strong>0,86%</strong></span>
+          <span>Jasa Lainnya: <strong>9,93%</strong></span>
+          <span>Industri Pengolahan: <strong>19,07%</strong></span>
+          <span>Ekspor: <strong>7,03%</strong></span>
+        </div>
+      </div>
+
+      <div class="lobby-stats-4">
+        <div class="lobby-stat-card teal-top">
+          <small>Pertumbuhan Ekonomi (C-to-C)</small>
+          <strong>5,11%</strong>
+          <em>Naik dari 5,03% (2024)</em>
+        </div>
+        <div class="lobby-stat-card gold-top">
+          <small>PDB Harga Berlaku 2025</small>
+          <strong>Rp23.821,1 T</strong>
+          <em>Skala Ekonomi Nasional</em>
+        </div>
+        <div class="lobby-stat-card">
+          <small>PDB Per Kapita 2025</small>
+          <strong>Rp83,7 Juta</strong>
+          <em>Setara USD 5.083,4</em>
+        </div>
+        <div class="lobby-stat-card navy-top">
+          <small>Wilayah Tumbuh Tertinggi</small>
+          <strong>Sulawesi (6,23%)</strong>
+          <em>Jawa Kontributor: 56,93%</em>
+        </div>
+      </div>
+
+      <div class="lobby-menu-grid">
+        <button type="button" class="lobby-menu-btn" onclick="enterDashboard('#dashboard')">
+          <span class="lmb-icon">📊</span>
+          <span class="lmb-text">
+            <strong>Dashboard Utama</strong>
+            <small>Ringkasan Eksekutif &amp; KPI</small>
+          </span>
+        </button>
+
+        <button type="button" class="lobby-menu-btn" onclick="enterDashboard('#sektoral')">
+          <span class="lmb-icon">🏭</span>
+          <span class="lmb-text">
+            <strong>Lapangan Usaha</strong>
+            <small>Grafik &amp; Tabel 17 Sektor</small>
+          </span>
+        </button>
+
+        <button type="button" class="lobby-menu-btn" onclick="enterDashboard('#pengeluaran')">
+          <span class="lmb-icon">💳</span>
+          <span class="lmb-text">
+            <strong>Pengeluaran</strong>
+            <small>Struktur &amp; Konsumsi PDB</small>
+          </span>
+        </button>
+
+        <button type="button" class="lobby-menu-btn" onclick="enterDashboard('#tren')">
+          <span class="lmb-icon">📈</span>
+          <span class="lmb-text">
+            <strong>Tren 2015–2025</strong>
+            <small>Dinamika Historis 11 Tahun</small>
+          </span>
+        </button>
+
+        <button type="button" class="lobby-menu-btn" onclick="enterDashboard('#wilayah')">
+          <span class="lmb-icon">🗺️</span>
+          <span class="lmb-text">
+            <strong>Sebaran Wilayah</strong>
+            <small>Kelompok Pulau di Indonesia</small>
+          </span>
+        </button>
+
+        <button type="button" class="lobby-menu-btn" onclick="enterDashboard('#masukan')">
+          <span class="lmb-icon">💬</span>
+          <span class="lmb-text">
+            <strong>Masukan &amp; Laporan</strong>
+            <small>Formulir Evaluasi Dashboard</small>
+          </span>
+        </button>
+      </div>
+
+      <div class="lobby-actions">
+        <button type="button" class="lobby-btn-primary" onclick="enterDashboard('#dashboard')">
+          Masuk ke Dashboard Nasional →
+        </button>
+        <button type="button" class="lobby-btn-secondary" onclick="openAboutModal()">
+          ℹ️ Tentang Kami
+        </button>
+        <button type="button" class="lobby-btn-secondary" onclick="toggleTheme()">
+          🌓 Ganti Tema
+        </button>
+      </div>
+
+      <div class="lobby-footer">
+        Disusun oleh <strong>M. Rafly Habibur Rohim</strong> (NIM: 26101012) • STTM AR Fachruddin • Sumber Data: Badan Pusat Statistik (BPS)
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Informasi Tentang Kami -->
+  <div class="about-modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle" onclick="handleAboutBackdropClick(event)">
+    <div class="about-modal-card">
+      <div class="about-modal-head">
+        <div>
+          <span class="section-label" style="margin-bottom:4px;">Profil &amp; Metodologi</span>
+          <h2 id="aboutModalTitle">Tentang Kami — PT Nusantara Economic Insight (NEI)</h2>
+        </div>
+        <button type="button" class="about-close-btn" onclick="closeAboutModal()" aria-label="Tutup informasi tentang kami">✕</button>
+      </div>
+
+      <p style="font-size:0.88rem;color:var(--text);line-height:1.6;">
+        Dashboard ini dikembangkan sebagai simulasi portal analitik makroekonomi nasional untuk keperluan
+        akademik mata kuliah <strong>Pengantar Teknologi Informasi</strong> di <strong>STTM AR Fachruddin</strong>.
+        Seluruh indikator mengacu pada rilis resmi Badan Pusat Statistik (BPS).
+      </p>
+
+      <div class="about-grid">
+        <div class="about-info-box">
+          <small>Penyusun</small>
+          <strong>M. Rafly Habibur Rohim</strong>
+        </div>
+        <div class="about-info-box">
+          <small>NIM &amp; Program Studi</small>
+          <strong>26101012 • Informatika</strong>
+        </div>
+        <div class="about-info-box">
+          <small>Institusi Akademik</small>
+          <strong>STTM AR Fachruddin</strong>
+        </div>
+        <div class="about-info-box">
+          <small>Sumber Data Resmi</small>
+          <strong>BRS BPS No. 18/02/Th. XXIX</strong>
+        </div>
+      </div>
+
+      <div class="about-note">
+        <strong>Catatan Transparansi:</strong> PT Nusantara Economic Insight (NEI) merupakan simulasi profil
+        perusahaan analitik untuk tugas akademik, bukan instansi pemerintah maupun perwakilan resmi BPS.
+      </div>
+
+      <div class="about-modal-actions">
+        <button type="button" class="btn-primary" onclick="closeAboutModal(); enterDashboard('#tentang-kami');">
+          Lihat di Footer Dashboard
+        </button>
+        <button type="button" class="btn-secondary" onclick="closeAboutModal()">
+          Kembali ke Lobby
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Topbar Rapi & Responsif -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <a href="#dashboard" class="brand-group">
+        <img src="data:image/png;base64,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" alt="Logo STTM AR Fachruddin" class="campus-logo" />
+        <div class="brand-divider"></div>
+        <div class="brand-nei">
+          <span class="nei-badge">NEI</span>
+          <div class="brand-text">
+            <strong>Nusantara Economic Insight</strong>
+            <small>Ekonomi Indonesia 2025</small>
+          </div>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <nav class="topnav" id="topnav">
+          <a href="javascript:void(0)" onclick="openLobby()">🏠 Lobby</a>
+          <a href="#dashboard" class="active">Dashboard</a>
+          <a href="#sektoral">Lapangan Usaha</a>
+          <a href="#pengeluaran">Pengeluaran</a>
+          <a href="#tren">Tren 2015–2025</a>
+          <a href="#wilayah">Wilayah</a>
+          <a href="#masukan">Masukan &amp; Laporan</a>
+        </nav>
+
+        <button type="button" class="theme-btn" id="themeToggle" onclick="toggleTheme()" aria-label="Ganti mode terang atau gelap">
+          🌙 Gelap
+        </button>
+
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Buka atau tutup menu navigasi">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Header Dashboard -->
+    <section class="dashboard-banner" id="dashboard">
+      <div class="dash-hero">
+        <div class="dash-hero-inner">
+          <span class="tag-pill">TUGAS UAS • PENGANTAR TEKNOLOGI INFORMASI</span>
+          <h1>Dashboard Analisis<br /><span>Pertumbuhan Ekonomi Indonesia 2025</span></h1>
+          <p class="banner-subtitle">
+            Berdasarkan Berita Resmi Statistik Badan Pusat Statistik (BPS) No. 18/02/Th. XXIX,
+            tanggal 5 Februari 2026 (<em>Pertumbuhan Ekonomi Indonesia Triwulan IV-2025</em>).
+          </p>
+        </div>
+      </div>
+
+      <div class="dash-body">
+        <div class="exec-card">
+          <div class="exec-title">📌 Ringkasan Eksekutif</div>
+          <p>
+            Pertumbuhan ekonomi Indonesia sepanjang tahun 2025 mencapai <strong>5,11%</strong> (C-to-C),
+            meningkat dibandingkan tahun 2024 sebesar <strong>5,03%</strong>.
+          </p>
+          <div class="exec-highlights">
+            <div class="exec-chip">
+              <small>Tumbuh Tercepat</small>
+              <strong>Jasa Lainnya (9,93%)</strong>
+            </div>
+            <div class="exec-chip">
+              <small>Kontributor Sektor</small>
+              <strong>Industri (19,07%)</strong>
+            </div>
+            <div class="exec-chip">
+              <small>Dominasi Pengeluaran</small>
+              <strong>Konsumsi RT (53,88%)</strong>
+            </div>
+            <div class="exec-chip">
+              <small>Wilayah Unggulan</small>
+              <strong>Sulawesi 6,23% • Jawa 56,93%</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Kartu KPI Utama -->
+        <div class="kpi-grid" id="kpiGrid"></div>
+      </div>
+    </section>
+
+    <!-- Panel Analitik Lapangan Usaha -->
+    <section class="card-section" id="sektoral">
+      <div class="section-head-row">
+        <div>
+          <span class="section-label">Sisi Produksi • Tabel 3 BPS</span>
+          <h2>Pertumbuhan &amp; Distribusi PDB Menurut Lapangan Usaha (2025)</h2>
+          <p>Sentuh atau arahkan kursor pada batang grafik untuk melihat detail pertumbuhan dan distribusi PDB tiap lapangan usaha.</p>
+        </div>
+        <div class="controls-bar">
+          <select id="sectorSort" class="input-control" aria-label="Urutkan lapangan usaha">
+            <option value="default">Urutan Baku BPS (17 Sektor)</option>
+            <option value="growth-desc">Pertumbuhan Tertinggi → Terendah</option>
+            <option value="growth-asc">Pertumbuhan Terendah → Tertinggi</option>
+            <option value="share-desc">Distribusi PDB Terbesar → Terkecil</option>
+          </select>
+          <input type="text" id="sectorSearch" class="input-control" placeholder="Cari lapangan usaha..." aria-label="Cari lapangan usaha" />
+        </div>
+      </div>
+
+      <div class="dashboard-two-col">
+        <div class="sub-panel">
+          <h3>Grafik Pertumbuhan Lapangan Usaha (%)</h3>
+          <div id="sectorChartContainer" class="svg-chart-box"></div>
+          <div class="chart-legend-inline">
+            <span><i class="dot dot-teal"></i> Tumbuh Tinggi (≥ 7,00%)</span>
+            <span><i class="dot dot-blue"></i> Tumbuh Moderat (0% – 6,99%)</span>
+            <span><i class="dot dot-red"></i> Kontraksi (&lt; 0%)</span>
+          </div>
+        </div>
+
+        <div class="sub-panel">
+          <h3>Tabel 17 Lapangan Usaha &amp; PDB Total</h3>
+          <div class="table-wrap scroll-table">
+            <table class="data-table" id="sectorTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Lapangan Usaha</th>
+                  <th class="num">Pertumbuhan</th>
+                  <th class="num">Distribusi</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel Analitik Komponen Pengeluaran -->
+    <section class="card-section" id="pengeluaran">
+      <div class="section-head-row">
+        <div>
+          <span class="section-label">Sisi Pengeluaran</span>
+          <h2>Pertumbuhan &amp; Struktur PDB Menurut Pengeluaran (2025)</h2>
+          <p>Ekspor Barang dan Jasa mencatat pertumbuhan tertinggi (7,03%), sedangkan Konsumsi Rumah Tangga terbesar dalam distribusi PDB (53,88%).</p>
+        </div>
+      </div>
+
+      <div class="dashboard-two-col">
+        <div class="sub-panel">
+          <h3>Pertumbuhan Komponen Pengeluaran (%)</h3>
+          <div id="expGrowthChart" class="svg-chart-box"></div>
+        </div>
+        <div class="sub-panel">
+          <h3>Distribusi Komponen Terhadap PDB (%)</h3>
+          <div id="expShareChart" class="svg-chart-box"></div>
+        </div>
+      </div>
+
+      <div class="table-wrap mt-16">
+        <table class="data-table" id="expenditureTable">
+          <thead>
+            <tr>
+              <th>Komponen Pengeluaran</th>
+              <th class="num">Pertumbuhan 2025 (%)</th>
+              <th class="num">Distribusi PDB 2025 (%)</th>
+              <th>Catatan Analitis</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="footnote">
+        *Impor merupakan faktor pengurang dalam perhitungan PDB menurut pengeluaran; pertumbuhan impor tidak dibaca sebagai tambahan langsung terhadap pertumbuhan ekonomi.
+      </p>
+    </section>
+
+    <!-- Panel Tren 2015-2025 -->
+    <section class="card-section" id="tren">
+      <div class="section-head-row">
+        <div>
+          <span class="section-label">Dinamika Historis 2015–2025</span>
+          <h2>Tren Pertumbuhan Ekonomi Indonesia (2015–2025)</h2>
+          <p>Dari stabilitas pra-pandemi (4,88%–5,17%), kontraksi -2,07% pada 2020, hingga pemulihan dan penguatan menjadi 5,11% pada 2025.</p>
+        </div>
+      </div>
+
+      <div class="sub-panel">
+        <div id="trendChartBox" class="svg-chart-box trend-box"></div>
+      </div>
+
+      <div class="phase-grid mt-16">
+        <div class="phase-card">
+          <h4>2015–2019: Stabilitas Pra-Pandemi</h4>
+          <p>Berada di kisaran <strong>4,88%</strong> (2015), <strong>5,03%</strong> (2016), <strong>5,07%</strong> (2017), <strong>5,17%</strong> (2018), dan <strong>5,02%</strong> (2019).</p>
+        </div>
+        <div class="phase-card phase-neg">
+          <h4>2020: Kontraksi Ekonomi</h4>
+          <p>Terjadi kontraksi sebesar <strong>-2,07%</strong> akibat dampak pandemi global.</p>
+        </div>
+        <div class="phase-card phase-pos">
+          <h4>2021–2025: Pemulihan &amp; Ekspansi</h4>
+          <p>Tumbuh <strong>3,70%</strong> (2021), <strong>5,31%</strong> (2022), <strong>5,05%</strong> (2023), <strong>5,03%</strong> (2024), dan naik menjadi <strong>5,11%</strong> pada 2025.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel Sebaran Wilayah Ekonomi -->
+    <section class="card-section" id="wilayah">
+      <div class="section-head-row">
+        <div>
+          <span class="section-label">Sebaran Wilayah Ekonomi</span>
+          <h2>Kontribusi &amp; Pertumbuhan Menurut Kelompok Pulau (2025)</h2>
+          <p>Pulau Jawa mendominasi kontribusi PDB (56,93%), sementara Sulawesi mencatat pertumbuhan tertinggi (6,23%).</p>
+        </div>
+      </div>
+
+      <div class="dashboard-two-col">
+        <div class="sub-panel">
+          <h3>Kontribusi PDB vs Pertumbuhan 2025 (%)</h3>
+          <div id="regionChartBox" class="svg-chart-box"></div>
+        </div>
+        <div class="region-list" id="regionList"></div>
+      </div>
+      <p class="footnote">
+        Catatan: Visualisasi menggunakan kelompok pulau sebagaimana disajikan BPS; bukan peta batas administratif atau peta geografis berskala.
+      </p>
+    </section>
+
+    <!-- Kolom Khusus Masukan & Laporan -->
+    <section class="card-section" id="masukan">
+      <div class="section-head-row">
+        <div>
+          <span class="section-label">Partisipasi &amp; Evaluasi</span>
+          <h2>Kolom Masukan &amp; Laporan Dashboard</h2>
+          <p>Sampaikan saran pengembangan, koreksi penyajian indikator, atau laporan kendala tampilan pada berbagai perangkat.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-two-col">
+        <div class="sub-panel">
+          <h3>Formulir Masukan / Laporan</h3>
+          <form class="feedback-form" id="feedbackForm">
+            <div class="form-row-two">
+              <div class="form-group">
+                <label for="fbName">Nama Pengirim</label>
+                <input type="text" id="fbName" class="form-control" placeholder="Contoh: Ahmad Fauzi" required />
+              </div>
+              <div class="form-group">
+                <label for="fbRole">Peran / Instansi</label>
+                <input type="text" id="fbRole" class="form-control" placeholder="Contoh: Mahasiswa / Dosen" />
+              </div>
+            </div>
+
+            <div class="form-row-two">
+              <div class="form-group">
+                <label for="fbCategory">Kategori</label>
+                <select id="fbCategory" class="form-control">
+                  <option value="Masukan">Masukan &amp; Saran</option>
+                  <option value="Laporan Kendala">Laporan Kendala / Bug</option>
+                  <option value="Pertanyaan Data">Pertanyaan Indikator BPS</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="fbSubject">Topik / Bagian</label>
+                <input type="text" id="fbSubject" class="form-control" placeholder="Contoh: Grafik Sektoral / Tampilan Mobile" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="fbMessage">Isi Masukan atau Laporan</label>
+              <textarea id="fbMessage" class="form-control" placeholder="Tuliskan detail masukan, temuan, atau laporan Anda di sini..." required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Kirim Masukan / Laporan</button>
+              <button type="button" id="exportFeedbackBtn" class="btn-secondary">Unduh Rekap (.txt)</button>
+              <span id="feedbackStatus" class="feedback-status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="sub-panel">
+          <div class="feedback-head-bar">
+            <h3 style="margin-bottom:0;">Daftar Masukan &amp; Laporan Masuk</h3>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="mini-badge" id="feedbackCount">1 Catatan</span>
+              <button type="button" id="clearFeedbackBtn" class="btn-secondary" style="padding:5px 10px;min-height:30px;font-size:0.75rem;">Reset</button>
+            </div>
+          </div>
+          <div class="feedback-list" id="feedbackList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Tooltip interaktif untuk grafik SVG -->
+  <div class="chart-tooltip" id="chartTooltip" role="tooltip"></div>
+
+  <!-- Footer Ringkas & Padat -->
+  <footer class="footer" id="tentang-kami">
+    <div class="container footer-compact">
+      <div class="footer-left">
+        <img src="data:image/png;base64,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" alt="Logo STTM AR Fachruddin" class="footer-logo" />
+        <div>
+          <strong>Tentang Kami — PT Nusantara Economic Insight (NEI)</strong>
+          <p>
+            Simulasi profil perusahaan analitik ekonomi untuk tugas akademik (bukan instansi resmi/BPS).
+            Sumber: BPS, BRS No. 18/02/Th. XXIX (5 Feb 2026) • <a href="https://www.bps.go.id/" target="_blank" rel="noopener">bps.go.id</a>
+          </p>
+        </div>
+      </div>
+      <div class="footer-right">
+        <div><strong>M. Rafly Habibur Rohim</strong> (NIM: 26101012)</div>
+        <div>Informatika • STTM AR Fachruddin (2026)</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+// =========================================================================
+// DATASET RESMI BPS (Berita Resmi Statistik No. 18/02/Th. XXIX, 5 Feb 2026)
+// Dashboard Analisis Pertumbuhan Ekonomi Indonesia 2025
+// Penyusun: M. Rafly Habibur Rohim (NIM: 26101012) - STTM AR Fachruddin
+// =========================================================================
+
+const KPI_ITEMS = [
+  { icon: "📈", label: "Pertumbuhan Ekonomi 2025", value: "5,11%", sub: "C-to-C; naik dari 2024 (5,03%)", cls: "" },
+  { icon: "🚀", label: "TW IV-2025 (YoY)", value: "5,39%", sub: "Dibanding TW IV-2024", cls: "teal" },
+  { icon: "⏱️", label: "TW IV-2025 (QoQ)", value: "0,86%", sub: "Dibanding TW III-2025", cls: "" },
+  { icon: "💰", label: "PDB Harga Berlaku", value: "Rp23.821,1 T", sub: "Total nilai ekonomi 2025", cls: "gold" },
+  { icon: "👥", label: "PDB Per Kapita", value: "Rp83,7 Juta", sub: "Setara USD 5.083,4", cls: "teal" }
+];
+
+const SECTORS = [
+  { name: "Pertanian, Kehutanan, dan Perikanan", growth: 5.33, share: 13.10 },
+  { name: "Pertambangan dan Penggalian", growth: -0.66, share: 8.75 },
+  { name: "Industri Pengolahan", growth: 5.30, share: 19.07 },
+  { name: "Pengadaan Listrik dan Gas", growth: 3.10, share: 1.00 },
+  { name: "Pengadaan Air, Sampah, Limbah", growth: 0.94, share: 0.06 },
+  { name: "Konstruksi", growth: 3.81, share: 9.83 },
+  { name: "Perdagangan dan Reparasi Kendaraan", growth: 5.49, share: 13.17 },
+  { name: "Transportasi dan Pergudangan", growth: 8.78, share: 6.16 },
+  { name: "Akomodasi dan Makan Minum", growth: 7.41, share: 2.68 },
+  { name: "Informasi dan Komunikasi", growth: 8.35, share: 4.40 },
+  { name: "Jasa Keuangan dan Asuransi", growth: 3.96, share: 4.11 },
+  { name: "Real Estat", growth: 3.58, share: 2.24 },
+  { name: "Jasa Perusahaan", growth: 9.10, share: 1.98 },
+  { name: "Administrasi Pemerintahan", growth: 3.86, share: 3.00 },
+  { name: "Jasa Pendidikan", growth: 4.99, share: 2.80 },
+  { name: "Jasa Kesehatan dan Kegiatan Sosial", growth: 5.59, share: 1.26 },
+  { name: "Jasa Lainnya", growth: 9.93, share: 2.14 }
+];
+
+const EXPENDITURES = [
+  { comp: "Konsumsi Rumah Tangga", growth: 4.98, share: 53.88, note: "Komponen terbesar dalam struktur PDB pengeluaran." },
+  { comp: "Konsumsi LNPRT", growth: 5.13, share: 1.35, note: "Pertumbuhan solid di atas 5%." },
+  { comp: "Konsumsi Pemerintah", growth: 2.50, share: 7.53, note: "Tumbuh stabil menjaga belanja publik." },
+  { comp: "Pembentukan Modal Tetap Bruto (PMTB)", growth: 5.09, share: 28.77, note: "Kontributor terbesar kedua dari sisi pengeluaran." },
+  { comp: "Ekspor Barang dan Jasa", growth: 7.03, share: 22.85, note: "Pertumbuhan tertinggi di antara komponen pengeluaran." },
+  { comp: "Impor Barang dan Jasa*", growth: 4.77, share: 20.54, note: "Faktor pengurang dalam perhitungan PDB pengeluaran." }
+];
+
+const TRENDS = [
+  { year: "2015", growth: 4.88 },
+  { year: "2016", growth: 5.03 },
+  { year: "2017", growth: 5.07 },
+  { year: "2018", growth: 5.17 },
+  { year: "2019", growth: 5.02 },
+  { year: "2020", growth: -2.07 },
+  { year: "2021", growth: 3.70 },
+  { year: "2022", growth: 5.31 },
+  { year: "2023", growth: 5.05 },
+  { year: "2024", growth: 5.03 },
+  { year: "2025", growth: 5.11 }
+];
+
+const REGIONS = [
+  { island: "Jawa", share: 56.93, growth: 5.30 },
+  { island: "Sumatera", share: 22.22, growth: 4.81 },
+  { island: "Kalimantan", share: 8.12, growth: 4.79 },
+  { island: "Sulawesi", share: 7.22, growth: 6.23 },
+  { island: "Bali dan Nusa Tenggara", share: 2.82, growth: 4.87 },
+  { island: "Maluku dan Papua", share: 2.69, growth: 1.44 }
+];
+
+const DEFAULT_FEEDBACKS = [
+  {
+    id: 1,
+    name: "Tim Reviewer Akademik",
+    role: "Dosen Pengampu PTI",
+    category: "Masukan",
+    subject: "Kelengkapan Sumber Data BPS",
+    message: "Penyajian indikator 17 lapangan usaha dan komponen pengeluaran sudah selaras dengan BRS BPS No. 18/02/Th. XXIX.",
+    time: "Contoh Masukan Bawaan"
+  }
+];
+
+let feedbackItems = [];
+
+const fmt = (n) => n.toFixed(2).replace(".", ",");
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+function isDark() {
+  return document.documentElement.classList.contains("dark") || document.body.classList.contains("dark-mode");
+}
+
+function getChartTheme() {
+  const dark = isDark();
+  return {
+    grid: dark ? "#28354d" : "#e2e8f0",
+    axis: dark ? "#94a3b8" : "#64748b",
+    text: dark ? "#cbd5e1" : "#334155",
+    valText: dark ? "#f8fafc" : "#0f172a",
+    zeroLine: dark ? "#64748b" : "#475569",
+    lineStroke: dark ? "#38bdf8" : "#0284c7",
+    areaFill: dark ? "rgba(56, 189, 248, 0.16)" : "rgba(2, 132, 199, 0.12)",
+    dotDefault: dark ? "#38bdf8" : "#0c2d4d",
+    barPrimary: dark ? "#38bdf8" : "#0c2d4d",
+    barAccent: dark ? "#fbbf24" : "#d97706"
+  };
+}
+
+const tooltipEl = document.getElementById("chartTooltip");
+function showTip(evt, html) {
+  if (!tooltipEl) return;
+  const pt = evt.touches ? evt.touches[0] : evt;
+  tooltipEl.innerHTML = html;
+  tooltipEl.style.opacity = "1";
+  moveTip(pt);
+}
+function moveTip(evt) {
+  if (!tooltipEl) return;
+  const pt = evt.touches ? evt.touches[0] : evt;
+  if (!pt) return;
+  const x = Math.min(window.innerWidth - 290, pt.clientX + 12);
+  const y = Math.min(window.innerHeight - 90, pt.clientY + 12);
+  tooltipEl.style.left = `${Math.max(8, x)}px`;
+  tooltipEl.style.top = `${Math.max(8, y)}px`;
+}
+function hideTip() {
+  if (!tooltipEl) return;
+  tooltipEl.style.opacity = "0";
+}
+
+function attachTipEvents(svgContainer) {
+  svgContainer.querySelectorAll("[data-tip]").forEach(el => {
+    el.addEventListener("mouseenter", (e) => showTip(e, el.getAttribute("data-tip")));
+    el.addEventListener("mousemove", moveTip);
+    el.addEventListener("mouseleave", hideTip);
+    el.addEventListener("touchstart", (e) => {
+      showTip(e, el.getAttribute("data-tip"));
+      setTimeout(hideTip, 2600);
+    }, { passive: true });
+  });
+}
+
+function renderKPI() {
+  const grid = document.getElementById("kpiGrid");
+  if (!grid) return;
+  grid.innerHTML = KPI_ITEMS.map(k => `
+    <div class="kpi-box ${k.cls}">
+      <div class="kpi-top">
+        <div class="kpi-label">${esc(k.label)}</div>
+        <span class="kpi-icon">${k.icon || "📊"}</span>
+      </div>
+      <div class="kpi-num">${esc(k.value)}</div>
+      <div class="kpi-sub">${esc(k.sub)}</div>
+    </div>
+  `).join("");
+}
+
+function getSectors() {
+  const sortEl = document.getElementById("sectorSort");
+  const searchEl = document.getElementById("sectorSearch");
+  const sort = sortEl ? sortEl.value : "default";
+  const q = searchEl ? searchEl.value.trim().toLowerCase() : "";
+  let arr = SECTORS.slice();
+  if (q) arr = arr.filter(x => x.name.toLowerCase().includes(q));
+  if (sort === "growth-desc") arr.sort((a, b) => b.growth - a.growth);
+  else if (sort === "growth-asc") arr.sort((a, b) => a.growth - b.growth);
+  else if (sort === "share-desc") arr.sort((a, b) => b.share - a.share);
+  return arr;
+}
+
+function renderSectors() {
+  const list = getSectors();
+  const th = getChartTheme();
+  const tbody = document.querySelector("#sectorTable tbody");
+  if (tbody) {
+    const rows = list.map((item, idx) => {
+      let cls = "badge-mod";
+      let label = "Moderat";
+      if (item.growth < 0) { cls = "badge-neg"; label = "Kontraksi"; }
+      else if (item.growth >= 7.0) { cls = "badge-high"; label = "Tinggi"; }
+
+      return `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${esc(item.name)}</td>
+          <td class="num">${fmt(item.growth)}%</td>
+          <td class="num">${fmt(item.share)}%</td>
+          <td><span class="badge ${cls}">${label}</span></td>
+        </tr>
+      `;
+    }).join("");
+
+    const totalRow = `
+      <tr class="total-row">
+        <td>—</td>
+        <td>Produk Domestik Bruto</td>
+        <td class="num">5,11%</td>
+        <td class="num">100,00%</td>
+        <td>PDB</td>
+      </tr>
+    `;
+    tbody.innerHTML = rows + totalRow;
+  }
+
+  const box = document.getElementById("sectorChartContainer");
+  if (!box) return;
+  const width = 620;
+  const rowH = 26;
+  const padTop = 18;
+  const padBottom = 34;
+  const height = padTop + padBottom + Math.max(list.length, 1) * rowH;
+  const labelW = 215;
+  const plotLeft = labelW + 10;
+  const plotRight = width - 42;
+  const plotW = plotRight - plotLeft;
+
+  const minVal = -2;
+  const maxVal = 11;
+  const span = maxVal - minVal;
+  const xScale = (v) => plotLeft + ((v - minVal) / span) * plotW;
+  const zeroX = xScale(0);
+
+  let ticks = "";
+  for (let t = -2; t <= 10; t += 2) {
+    const tx = xScale(t);
+    ticks += `<line x1="${tx}" y1="${padTop}" x2="${tx}" y2="${height - padBottom}" stroke="${th.grid}" stroke-dasharray="3,3" />`;
+    ticks += `<text x="${tx}" y="${height - 12}" text-anchor="middle" font-size="10" fill="${th.axis}">${t}%</text>`;
+  }
+
+  const bars = list.map((d, i) => {
+    const y = padTop + i * rowH + 4;
+    const barH = 17;
+    const vx = xScale(d.growth);
+    const bx = Math.min(zeroX, vx);
+    const bw = Math.max(2, Math.abs(vx - zeroX));
+    const fill = d.growth < 0 ? "#ef4444" : (d.growth >= 7 ? "#14b8a6" : (isDark() ? "#38bdf8" : "#0284c7"));
+    const shortName = d.name.length > 34 ? d.name.slice(0, 32) + "…" : d.name;
+    const tipText = esc(`<strong>${d.name}</strong><br/>Pertumbuhan 2025: ${fmt(d.growth)}%<br/>Distribusi PDB: ${fmt(d.share)}%`);
+
+    return `
+      <text x="${labelW}" y="${y + 12}" text-anchor="end" font-size="10.5" fill="${th.text}">${esc(shortName)}</text>
+      <rect x="${bx}" y="${y}" width="${bw}" height="${barH}" rx="4" fill="${fill}" class="chart-interactive" data-tip="${tipText}" />
+      <text x="${d.growth >= 0 ? bx + bw + 5 : bx - 5}" y="${y + 12}" text-anchor="${d.growth >= 0 ? "start" : "end"}" font-size="9.5" font-weight="700" fill="${th.valText}">${fmt(d.growth)}%</text>
+    `;
+  }).join("");
+
+  box.innerHTML = `
+    <svg viewBox="0 0 ${width} ${height}" aria-label="Grafik Pertumbuhan Lapangan Usaha 2025">
+      ${ticks}
+      <line x1="${zeroX}" y1="${padTop}" x2="${zeroX}" y2="${height - padBottom}" stroke="${th.zeroLine}" stroke-width="1.2" />
+      ${bars}
+    </svg>
+  `;
+  attachTipEvents(box);
+}
+
+function renderExpenditures() {
+  const th = getChartTheme();
+  const tbody = document.querySelector("#expenditureTable tbody");
+  if (tbody) {
+    tbody.innerHTML = EXPENDITURES.map(e => `
+      <tr>
+        <td><strong>${esc(e.comp)}</strong></td>
+        <td class="num">${fmt(e.growth)}%</td>
+        <td class="num">${fmt(e.share)}%</td>
+        <td>${esc(e.note)}</td>
+      </tr>
+    `).join("");
+  }
+
+  const gBox = document.getElementById("expGrowthChart");
+  const colors = isDark()
+    ? ["#38bdf8", "#2dd4bf", "#94a3b8", "#60a5fa", "#fbbf24", "#cbd5e1"]
+    : ["#0c2d4d", "#0d9488", "#64748b", "#0284c7", "#d97706", "#475569"];
+
+  if (gBox) {
+    const gw = 560, gh = 280, gPadL = 42, gPadB = 64, gPadT = 20, gPadR = 16;
+    const gPlotW = gw - gPadL - gPadR;
+    const gPlotH = gh - gPadT - gPadB;
+    const gMax = 8;
+    const yG = (v) => gPadT + gPlotH - (v / gMax) * gPlotH;
+    const colW = gPlotW / EXPENDITURES.length;
+
+    let gGrid = "";
+    for (let v = 0; v <= 8; v += 2) {
+      const yy = yG(v);
+      gGrid += `<line x1="${gPadL}" y1="${yy}" x2="${gw - gPadR}" y2="${yy}" stroke="${th.grid}" />`;
+      gGrid += `<text x="${gPadL - 7}" y="${yy + 3}" text-anchor="end" font-size="10" fill="${th.axis}">${v}%</text>`;
+    }
+
+    const gBars = EXPENDITURES.map((d, i) => {
+      const x = gPadL + i * colW + colW * 0.2;
+      const w = colW * 0.6;
+      const topY = yG(d.growth);
+      const h = Math.max(2, yG(0) - topY);
+      const shortLbl = d.comp.replace("Pembentukan Modal Tetap Bruto (PMTB)", "PMTB").replace(" Barang dan Jasa", "");
+      const tip = esc(`<strong>${d.comp}</strong><br/>Pertumbuhan: ${fmt(d.growth)}%<br/>Distribusi PDB: ${fmt(d.share)}%`);
+      return `
+        <rect x="${x}" y="${topY}" width="${w}" height="${h}" rx="4" fill="${colors[i % colors.length]}" class="chart-interactive" data-tip="${tip}" />
+        <text x="${x + w / 2}" y="${topY - 5}" text-anchor="middle" font-size="10" font-weight="700" fill="${th.valText}">${fmt(d.growth)}%</text>
+        <text x="${x + w / 2}" y="${gh - 36}" text-anchor="middle" font-size="9.5" fill="${th.text}">${esc(shortLbl)}</text>
+      `;
+    }).join("");
+
+    gBox.innerHTML = `<svg viewBox="0 0 ${gw} ${gh}">${gGrid}${gBars}</svg>`;
+    attachTipEvents(gBox);
+  }
+
+  const sBox = document.getElementById("expShareChart");
+  if (sBox) {
+    const sw = 560, sh = 280, sPadL = 165, sPadR = 54, sPadT = 18, sPadB = 24;
+    const sPlotW = sw - sPadL - sPadR;
+    const sRowH = (sh - sPadT - sPadB) / EXPENDITURES.length;
+    const sMax = 60;
+
+    const sBars = EXPENDITURES.map((d, i) => {
+      const y = sPadT + i * sRowH + 5;
+      const bh = Math.max(14, sRowH - 12);
+      const bw = Math.max(3, (d.share / sMax) * sPlotW);
+      const shortLbl = d.comp.replace("Pembentukan Modal Tetap Bruto (PMTB)", "PMTB").replace(" Barang dan Jasa", "");
+      const tip = esc(`<strong>${d.comp}</strong><br/>Distribusi PDB: ${fmt(d.share)}%<br/>Pertumbuhan: ${fmt(d.growth)}%`);
+      return `
+        <text x="${sPadL - 8}" y="${y + bh / 2 + 3}" text-anchor="end" font-size="10" fill="${th.text}">${esc(shortLbl)}</text>
+        <rect x="${sPadL}" y="${y}" width="${bw}" height="${bh}" rx="4" fill="${colors[i % colors.length]}" class="chart-interactive" data-tip="${tip}" />
+        <text x="${sPadL + bw + 6}" y="${y + bh / 2 + 3}" font-size="10" font-weight="700" fill="${th.valText}">${fmt(d.share)}%</text>
+      `;
+    }).join("");
+
+    sBox.innerHTML = `<svg viewBox="0 0 ${sw} ${sh}">${sBars}</svg>`;
+    attachTipEvents(sBox);
+  }
+}
+
+function renderTrend() {
+  const th = getChartTheme();
+  const box = document.getElementById("trendChartBox");
+  if (!box) return;
+  const w = 960, h = 280, padL = 46, padR = 24, padT = 22, padB = 36;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+  const minY = -3, maxY = 6;
+  const scaleY = (v) => padT + plotH - ((v - minY) / (maxY - minY)) * plotH;
+  const scaleX = (i) => padL + (i / (TRENDS.length - 1)) * plotW;
+
+  let grid = "";
+  for (let v = -2; v <= 6; v += 2) {
+    const yy = scaleY(v);
+    grid += `<line x1="${padL}" y1="${yy}" x2="${w - padR}" y2="${yy}" stroke="${v === 0 ? th.zeroLine : th.grid}" stroke-dasharray="${v === 0 ? "4,3" : "2,2"}" />`;
+    grid += `<text x="${padL - 8}" y="${yy + 3}" text-anchor="end" font-size="10" fill="${th.axis}">${v}%</text>`;
+  }
+
+  const pts = TRENDS.map((d, i) => `${scaleX(i)},${scaleY(d.growth)}`).join(" ");
+  const areaPts = `${scaleX(0)},${scaleY(0)} ${pts} ${scaleX(TRENDS.length - 1)},${scaleY(0)}`;
+
+  const dots = TRENDS.map((d, i) => {
+    const cx = scaleX(i);
+    const cy = scaleY(d.growth);
+    const fill = d.growth < 0 ? "#ef4444" : (d.year === "2025" ? "#f59e0b" : th.dotDefault);
+    const tip = esc(`<strong>Tahun ${d.year}</strong><br/>Pertumbuhan Ekonomi: ${fmt(d.growth)}%`);
+    return `
+      <circle cx="${cx}" cy="${cy}" r="${d.year === "2025" || d.growth < 0 ? 6 : 4.5}" fill="${fill}" stroke="#ffffff" stroke-width="1.5" class="chart-interactive" data-tip="${tip}" />
+      <text x="${cx}" y="${d.growth < 0 ? cy + 16 : cy - 9}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${th.valText}">${fmt(d.growth)}%</text>
+      <text x="${cx}" y="${h - 12}" text-anchor="middle" font-size="10" fill="${th.text}">${d.year}</text>
+    `;
+  }).join("");
+
+  box.innerHTML = `
+    <svg viewBox="0 0 ${w} ${h}">
+      ${grid}
+      <polygon points="${areaPts}" fill="${th.areaFill}" />
+      <polyline points="${pts}" fill="none" stroke="${th.lineStroke}" stroke-width="2.6" />
+      ${dots}
+    </svg>
+  `;
+  attachTipEvents(box);
+}
+
+function renderRegions() {
+  const th = getChartTheme();
+  const listEl = document.getElementById("regionList");
+  if (listEl) {
+    listEl.innerHTML = REGIONS.map(r => `
+      <div class="region-item">
+        <div class="region-head">
+          <strong>${esc(r.island)}</strong>
+          <div class="region-stats">
+            <span>Kontribusi: <strong>${fmt(r.share)}%</strong></span>
+            <span>Pertumbuhan: <strong>${fmt(r.growth)}%</strong></span>
+          </div>
+        </div>
+        <div class="bar-bg">
+          <div class="bar-fill" style="width:${r.share}%"></div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  const box = document.getElementById("regionChartBox");
+  if (!box) return;
+  const w = 560, h = 290, padL = 42, padR = 16, padT = 24, padB = 52;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+  const maxV = 65;
+  const yS = (v) => padT + plotH - (v / maxV) * plotH;
+  const grpW = plotW / REGIONS.length;
+
+  let grid = "";
+  for (let v = 0; v <= 60; v += 15) {
+    const yy = yS(v);
+    grid += `<line x1="${padL}" y1="${yy}" x2="${w - padR}" y2="${yy}" stroke="${th.grid}" />`;
+    grid += `<text x="${padL - 7}" y="${yy + 3}" text-anchor="end" font-size="10" fill="${th.axis}">${v}%</text>`;
+  }
+
+  const bars = REGIONS.map((r, i) => {
+    const baseX = padL + i * grpW + grpW * 0.16;
+    const bw = grpW * 0.32;
+    const hShare = Math.max(2, yS(0) - yS(r.share));
+    const hGrow = Math.max(2, yS(0) - yS(r.growth));
+    const yShare = yS(r.share);
+    const yGrow = yS(r.growth);
+    const shortLbl = r.island.replace("Bali dan Nusa Tenggara", "Bali & Nusra").replace("Maluku dan Papua", "Maluku & Papua");
+    const tip = esc(`<strong>${r.island}</strong><br/>Kontribusi PDB: ${fmt(r.share)}%<br/>Pertumbuhan 2025: ${fmt(r.growth)}%`);
+
+    return `
+      <rect x="${baseX}" y="${yShare}" width="${bw}" height="${hShare}" rx="3" fill="${th.barPrimary}" class="chart-interactive" data-tip="${tip}" />
+      <rect x="${baseX + bw + 3}" y="${yGrow}" width="${bw}" height="${hGrow}" rx="3" fill="${th.barAccent}" class="chart-interactive" data-tip="${tip}" />
+      <text x="${baseX + bw}" y="${h - 24}" text-anchor="middle" font-size="9.5" fill="${th.text}">${esc(shortLbl)}</text>
+    `;
+  }).join("");
+
+  const legend = `
+    <rect x="${padL}" y="6" width="10" height="10" rx="2" fill="${th.barPrimary}" />
+    <text x="${padL + 14}" y="15" font-size="10" fill="${th.text}">Kontribusi PDB (%)</text>
+    <rect x="${padL + 125}" y="6" width="10" height="10" rx="2" fill="${th.barAccent}" />
+    <text x="${padL + 139}" y="15" font-size="10" fill="${th.text}">Pertumbuhan 2025 (%)</text>
+  `;
+
+  box.innerHTML = `<svg viewBox="0 0 ${w} ${h}">${legend}${grid}${bars}</svg>`;
+  attachTipEvents(box);
+}
+
+// =========================================================================
+// KOLOM MASUKAN & LAPORAN
+// =========================================================================
+function loadFeedbacks() {
+  try {
+    const raw = localStorage.getItem("nei_dashboard_feedbacks_v1");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        feedbackItems = parsed;
+        return;
+      }
+    }
+  } catch (e) {}
+  feedbackItems = DEFAULT_FEEDBACKS.slice();
+}
+
+function saveFeedbacks() {
+  try {
+    localStorage.setItem("nei_dashboard_feedbacks_v1", JSON.stringify(feedbackItems));
+  } catch (e) {}
+}
+
+function renderFeedbackList() {
+  const listEl = document.getElementById("feedbackList");
+  const countEl = document.getElementById("feedbackCount");
+  if (countEl) countEl.textContent = `${feedbackItems.length} Catatan`;
+  if (!listEl) return;
+
+  if (feedbackItems.length === 0) {
+    listEl.innerHTML = `<div class="empty-feedback">Belum ada masukan atau laporan yang tercatat.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = feedbackItems.map(item => {
+    const catCls = item.category === "Laporan Kendala" ? "cat-laporan" : (item.category === "Pertanyaan Data" ? "cat-pertanyaan" : "cat-masukan");
+    return `
+      <article class="feedback-card">
+        <div class="feedback-card-top">
+          <div>
+            <span class="feedback-sender">${esc(item.name)}</span>
+            <span class="feedback-meta"> • ${esc(item.role || "Pengguna")}</span>
+          </div>
+          <span class="cat-badge ${catCls}">${esc(item.category)}</span>
+        </div>
+        ${item.subject ? `<div style="font-size:0.82rem;font-weight:700;color:var(--blue);">${esc(item.subject)}</div>` : ""}
+        <div class="feedback-msg">${esc(item.message)}</div>
+        <div class="feedback-meta">${esc(item.time)}</div>
+      </article>
+    `;
+  }).join("");
+}
+
+function setupFeedbackForm() {
+  loadFeedbacks();
+  renderFeedbackList();
+
+  const form = document.getElementById("feedbackForm");
+  const statusEl = document.getElementById("feedbackStatus");
+  const exportBtn = document.getElementById("exportFeedbackBtn");
+  const clearBtn = document.getElementById("clearFeedbackBtn");
+
+  if (form) {
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fbName").value.trim() || "Anonim";
+      const role = document.getElementById("fbRole").value.trim() || "Pengunjung";
+      const category = document.getElementById("fbCategory").value;
+      const subject = document.getElementById("fbSubject").value.trim();
+      const message = document.getElementById("fbMessage").value.trim();
+      if (!message) return;
+
+      const now = new Date();
+      const timeStr = now.toLocaleString("id-ID", {
+        day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+
+      feedbackItems.unshift({
+        id: Date.now(),
+        name,
+        role,
+        category,
+        subject,
+        message,
+        time: timeStr
+      });
+      saveFeedbacks();
+      renderFeedbackList();
+      form.reset();
+
+      if (statusEl) {
+        statusEl.textContent = "Masukan/laporan berhasil ditambahkan ke daftar!";
+        setTimeout(() => { statusEl.textContent = ""; }, 3500);
+      }
+    });
+  }
+
+  if (exportBtn) {
+    exportBtn.addEventListener("click", () => {
+      const lines = feedbackItems.map((it, idx) =>
+        `${idx + 1}. [${it.category}] ${it.subject || "Tanpa Judul"}\n   Pengirim: ${it.name} (${it.role}) | Waktu: ${it.time}\n   Isi: ${it.message}\n`
+      ).join("\n");
+      const header = "REKAP MASUKAN & LAPORAN - DASHBOARD PERTUMBUHAN EKONOMI INDONESIA 2025\n=======================================================================\n\n";
+      const blob = new Blob([header + lines], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Rekap_Masukan_Laporan_Dashboard_Ekonomi_2025.txt";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+  }
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      feedbackItems = DEFAULT_FEEDBACKS.slice();
+      saveFeedbacks();
+      renderFeedbackList();
+    });
+  }
+}
+
+// =========================================================================
+// MODE GELAP & NAVIGASI RESPONSIF
+// =========================================================================
+function applyTheme(dark) {
+  document.documentElement.classList.toggle("dark", dark);
+  document.body.classList.toggle("dark-mode", dark);
+  const btn = document.getElementById("themeToggle");
+  if (btn) {
+    btn.textContent = dark ? "☀️ Terang" : "🌙 Gelap";
+    btn.setAttribute("aria-pressed", dark ? "true" : "false");
+  }
+  try {
+    localStorage.setItem("nei_dashboard_theme", dark ? "dark" : "light");
+  } catch (e) {}
+
+  renderSectors();
+  renderExpenditures();
+  renderTrend();
+  renderRegions();
+}
+
+function toggleTheme() {
+  applyTheme(!isDark());
+}
+
+function setupTheme() {
+  let dark = false;
+  try {
+    const saved = localStorage.getItem("nei_dashboard_theme");
+    if (saved === "dark") dark = true;
+    else if (!saved && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      dark = true;
+    }
+  } catch (e) {}
+
+  applyTheme(dark);
+
+  const btn = document.getElementById("themeToggle");
+  if (btn) {
+    btn.onclick = toggleTheme;
+  }
+}
+
+function setupNav() {
+  const btn = document.getElementById("menuBtn");
+  const nav = document.getElementById("topnav");
+  if (!btn || !nav) return;
+  btn.onclick = () => nav.classList.toggle("open");
+  nav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => nav.classList.remove("open")));
+}
+
+function initDashboard() {
+  renderKPI();
+  setupTheme();
+  setupNav();
+  setupFeedbackForm();
+
+  const sortEl = document.getElementById("sectorSort");
+  const searchEl = document.getElementById("sectorSearch");
+  if (sortEl) sortEl.addEventListener("change", renderSectors);
+  if (searchEl) searchEl.addEventListener("input", renderSectors);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initDashboard);
+} else {
+  initDashboard();
+}
+
+// =========================================================================
+// MENU LOBBY / WELCOME OVERLAY
+// =========================================================================
+function enterDashboard(targetSelector = '#dashboard') {
+  const lobby = document.getElementById('lobbyScreen');
+  if (lobby) {
+    lobby.classList.add('hidden');
+  }
+  document.body.classList.remove('lobby-active');
+
+  const topnav = document.getElementById('topnav');
+  if (topnav) topnav.classList.remove('open');
+
+  if (targetSelector) {
+    setTimeout(() => {
+      const target = document.querySelector(targetSelector);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 120);
+  }
+}
+
+function openLobby() {
+  const lobby = document.getElementById('lobbyScreen');
+  if (lobby) {
+    lobby.classList.remove('hidden');
+    lobby.scrollTop = 0;
+  }
+  document.body.classList.add('lobby-active');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const lobby = document.getElementById('lobbyScreen');
+  if (lobby && !lobby.classList.contains('hidden')) {
+    document.body.classList.add('lobby-active');
+  }
+});
+
+
+function openAboutModal() {
+  const modal = document.getElementById('aboutModal');
+  if (modal) modal.classList.add('open');
+}
+
+function closeAboutModal() {
+  const modal = document.getElementById('aboutModal');
+  if (modal) modal.classList.remove('open');
+}
+
+function handleAboutBackdropClick(event) {
+  if (event.target && event.target.id === 'aboutModal') {
+    closeAboutModal();
+  }
+}
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeAboutModal();
+});
+
+</script>
+</body>
+</html>
